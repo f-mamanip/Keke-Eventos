@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keke Eventos | Limosinas, mobiliario, toldos, animación y decoración</title>
+  <meta name="description" content="Alquila limosinas y carruajes, sillas y mobiliario, toldos, pérgolas y estructuras, animación de eventos y decoración de fiestas y temporada en un solo lugar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+  <header class="site-header on-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Principal">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html">Keke Eventos</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#categorias" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categorías</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#catalogo" data-category="limosinas-carruajes">Limosinas y carruajes</a></li>
+                <li><a class="dropdown-item" href="#catalogo" data-category="sillas-mobiliario">Sillas y mobiliario</a></li>
+                <li><a class="dropdown-item" href="#catalogo" data-category="toldos-estructuras">Toldos, pérgolas y estructuras</a></li>
+                <li><a class="dropdown-item" href="#catalogo" data-category="animacion-eventos">Animación y desarrollo de eventos</a></li>
+                <li><a class="dropdown-item" href="#catalogo" data-category="decoracion">Decoración de fiestas y temporada</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="alquiler.html">Mi alquiler <span class="badge cart-badge" data-cart-count hidden>0</span><span class="visually-hidden"> ítems agregados</span></a>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-gold" data-bs-toggle="offcanvas" data-bs-target="#chatPanel" aria-controls="chatPanel">Chat con el administrador</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero on-dark" id="inicio" aria-labelledby="heroTitle">
+      <ul class="garland" aria-hidden="true">
+        <li style="--i:1"><span class="bulb"></span></li>
+        <li style="--i:2"><span class="bulb"></span></li>
+        <li style="--i:3"><span class="bulb"></span></li>
+        <li style="--i:4"><span class="bulb"></span></li>
+        <li style="--i:5"><span class="bulb"></span></li>
+        <li style="--i:6"><span class="bulb"></span></li>
+        <li style="--i:7"><span class="bulb"></span></li>
+        <li style="--i:8"><span class="bulb"></span></li>
+        <li style="--i:9"><span class="bulb"></span></li>
+        <li style="--i:10"><span class="bulb"></span></li>
+        <li style="--i:11"><span class="bulb"></span></li>
+        <li style="--i:12"><span class="bulb"></span></li>
+        <li style="--i:13"><span class="bulb"></span></li>
+        <li style="--i:14"><span class="bulb"></span></li>
+      </ul>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <h1 id="heroTitle" class="hero-title">Tu fiesta merece llegar en limosina y terminar bajo las luces.</h1>
+            <p class="hero-lead">Alquila limosinas y carruajes, mobiliario, toldos y pérgolas, animación y decoración desde un solo lugar. Arma tu lista, reserva tu fecha y coordina cada detalle por chat con nuestro administrador.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a class="btn btn-gold btn-lg" href="#catalogo">Ver el catálogo</a>
+              <a class="btn btn-ghost-light btn-lg" href="alquiler.html">Armar mi alquiler</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <form class="invite" id="heroDateForm" novalidate>
+              <h2 class="invite-title">Reserva tu fecha</h2>
+              <p>Elige el día de tu evento y te mostramos solo lo que está libre.</p>
+              <label class="form-label" for="heroDate">Fecha del evento</label>
+              <input class="form-control mb-3" type="date" id="heroDate">
+              <button type="submit" class="btn btn-gold w-100">Ver disponibilidad</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="categorias" aria-labelledby="catTitle">
+      <div class="container">
+        <h2 id="catTitle" class="section-title">Todo para el día del evento</h2>
+        <p class="section-lead">Elige un servicio y el catálogo se filtra al instante.</p>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-3 g-md-4">
+          <div class="col">
+            <article class="arch arch-1 on-dark">
+              <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 38h56v-6l-9-3-5-9H20l-7 9-9 3z"/><circle cx="18" cy="42" r="5"/><circle cx="46" cy="42" r="5"/></svg>
+              <h3>Limosinas y carruajes</h3>
+              <p>Llegadas con estilo para bodas, quinceañeros y graduaciones.</p>
+              <a class="arch-link" href="#catalogo" data-category="limosinas-carruajes">Ver ítems</a>
+            </article>
+          </div>
+          <div class="col">
+            <article class="arch arch-2">
+              <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8h24v22H20z"/><path d="M16 30h32v8H16z"/><path d="M20 38v18M44 38v18"/></svg>
+              <h3>Sillas y mobiliario</h3>
+              <p>Sillas, mesas y salas lounge para cada tipo de invitado.</p>
+              <a class="arch-link" href="#catalogo" data-category="sillas-mobiliario">Ver ítems</a>
+            </article>
+          </div>
+          <div class="col">
+            <article class="arch arch-3">
+              <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 28 32 8l26 20z"/><path d="M6 28q6.5 8 13 0q6.5 8 13 0q6.5 8 13 0q6.5 8 13 0"/><path d="M10 36v20M54 36v20"/></svg>
+              <h3>Toldos, pérgolas y estructuras</h3>
+              <p>Cobertura y estructura para celebrar aunque cambie el clima.</p>
+              <a class="arch-link" href="#catalogo" data-category="toldos-estructuras">Ver ítems</a>
+            </article>
+          </div>
+          <div class="col">
+            <article class="arch arch-4 on-dark">
+              <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="32,6 39,24 58,25 43,37 48,56 32,45 16,56 21,37 6,25 25,24"/></svg>
+              <h3>Animación y desarrollo de eventos</h3>
+              <p>Shows infantiles, maestro de ceremonias, música y coordinación.</p>
+              <a class="arch-link" href="#catalogo" data-category="animacion-eventos">Ver ítems</a>
+            </article>
+          </div>
+          <div class="col">
+            <article class="arch arch-5">
+              <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="24" rx="12" ry="15"/><ellipse cx="42" cy="30" rx="11" ry="14"/><path d="M24 39q-3 10 4 20M42 44q3 8-3 15"/></svg>
+              <h3>Decoración de fiestas y temporada</h3>
+              <p>Globos, arcos y ambientación para cumpleaños, Navidad y Fiestas Patrias.</p>
+              <a class="arch-link" href="#catalogo" data-category="decoracion">Ver ítems</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo" aria-labelledby="catalogTitle">
+      <div class="container">
+        <h2 id="catalogTitle" class="section-title">Catálogo de alquiler</h2>
+        <p class="section-lead">Filtra por categoría, busca por nombre o indica la fecha de tu evento para ver las unidades libres.</p>
+
+        <div class="filters" role="search">
+          <div id="categoryChips" class="chip-group" role="group" aria-label="Filtrar por categoría"></div>
+          <div class="row g-3 align-items-end mt-1">
+            <div class="col-md-6">
+              <label class="form-label" for="searchInput">Buscar por nombre</label>
+              <input class="form-control" type="search" id="searchInput" maxlength="80" placeholder="Ejemplo: silla tiffany, limosina, arco de globos" autocomplete="off">
+            </div>
+            <div class="col-sm-7 col-md-4">
+              <label class="form-label" for="eventDate">Fecha del evento</label>
+              <input class="form-control" type="date" id="eventDate">
+            </div>
+            <div class="col-sm-5 col-md-2">
+              <button type="button" class="btn btn-outline-navy w-100" id="clearFilters">Quitar filtros</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="catalogStatus" class="catalog-status" role="status" aria-live="polite"></p>
+        <div id="catalogGrid" class="row g-4" aria-busy="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <div>
+        <p class="brand mb-1">Keke Eventos</p>
+        <p class="mb-0">Alquiler y animación para fiestas y eventos.</p>
+      </div>
+      <p class="mb-0">¿Dudas sobre tu fecha? Escríbenos desde el botón de chat y te respondemos por ahí mismo.</p>
+    </div>
+  </footer>
+
+  <aside class="offcanvas offcanvas-end chat-panel" tabindex="-1" id="chatPanel" aria-labelledby="chatTitle">
+    <div class="offcanvas-header on-dark">
+      <div>
+        <h2 class="offcanvas-title" id="chatTitle">Chat directo con el administrador</h2>
+        <p class="small mb-0">Pregunta por disponibilidad, precios o detalles de tu evento.</p>
+      </div>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar chat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="chatError" class="alert alert-keke" role="alert" hidden></div>
+      <div id="chatMessages" class="chat-log" role="log" aria-live="polite" aria-label="Historial de mensajes"></div>
+      <form id="chatForm" novalidate>
+        <label class="form-label" for="chatName">Tu nombre</label>
+        <input class="form-control mb-2" type="text" id="chatName" maxlength="60" autocomplete="name">
+        <label class="form-label" for="chatText">Mensaje</label>
+        <textarea class="form-control mb-2" id="chatText" rows="3" maxlength="1000" placeholder="Escribe tu mensaje. Enter envía, Shift + Enter agrega una línea."></textarea>
+        <button type="submit" class="btn btn-navy w-100" id="chatSend">Enviar mensaje</button>
+      </form>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/catalog.js"></script>
+  <script type="module" src="js/chat.js"></script>
+</body>
+</html>
