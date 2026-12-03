@@ -68,9 +68,9 @@ function initCatalog() {
     const avail = availabilityOf(item, Boolean(state.date));
     const soldOut = avail.level === 'agotado';
     const img = el('img', {
-      src: safeImage(item.image_url, item.category), alt: String(item.name ?? 'Ítem'),
-      width: 400, height: 300, loading: 'lazy'
+      alt: String(item.name ?? 'Ítem'), width: 400, height: 300, loading: 'lazy'
     });
+    img.src = safeImage(item.image_url, item.category);
     img.addEventListener('error', () => { img.src = placeholderImage(item.category); }, { once: true });
     const addBtn = el('button', {
       type: 'button', class: 'btn btn-navy w-100', disabled: soldOut,
