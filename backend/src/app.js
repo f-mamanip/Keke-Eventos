@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import routes from './routes/index.js';
+import { readPublicConfig } from './config/publicConfig.js';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
@@ -17,13 +18,15 @@ if (process.env.TRUST_PROXY) {
   app.set('trust proxy', Number.isNaN(hops) ? process.env.TRUST_PROXY : hops);
 }
 
+const supabaseOrigin = new URL(readPublicConfig().supabaseUrl).origin;
+
 const CSP = [
   "default-src 'self'",
   "script-src 'self' https://cdn.jsdelivr.net",
   "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: https:",
-  "connect-src 'self'",
+  `connect-src 'self' ${supabaseOrigin} ${supabaseOrigin.replace(/^http/, 'ws')}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

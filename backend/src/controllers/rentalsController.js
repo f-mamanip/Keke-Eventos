@@ -70,11 +70,6 @@ function parseId(value) {
   return Number(value);
 }
 
-const phoneKey = (phone) => {
-  const digits = String(phone).replace(/\D/g, '');
-  return digits.length >= 9 ? digits.slice(-9) : digits;
-};
-
 function validateRentalPayload(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     throw new HttpError(400, 'Envía los datos de la solicitud en formato JSON.');
@@ -150,7 +145,10 @@ async function discardRental(id) {
 }
 
 export const createRental = asyncHandler(async (req, res) => {
-  const data = validateRentalPayload(req.body);
+  const data = validateRentalPayload({
+    ...req.body,
+    customer: { ...req.body?.customer, email: req.user.email }
+  });
 
   const rows = unwrap(
     await supabase
@@ -229,7 +227,7 @@ export const createRental = asyncHandler(async (req, res) => {
 export const listRentals = asyncHandler(async (req, res) => {
   const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
-  if (req.admin) {
+  if (req.admin && text(req.query.mine) !== 'true') {
     const status = text(req.query.status);
     if (status && !STATUSES.includes(status)) throw new HttpError(400, 'El estado indicado no es válido.');
     let query = supabase.from('rentals').select(RENTAL_SELECT).order('created_at', { ascending: false }).limit(300);
@@ -239,23 +237,15 @@ export const listRentals = asyncHandler(async (req, res) => {
     return;
   }
 
-  const email = text(req.query.email).toLowerCase();
-  const phone = text(req.query.phone);
-  if (!email || !phone) throw new HttpError(400, 'Indica el correo y el teléfono con los que enviaste tu solicitud.');
-  if (!EMAIL_REGEX.test(email) || email.length > 120 || !PHONE_REGEX.test(phone)) {
-    throw new HttpError(400, 'El correo o el teléfono no tienen un formato válido.');
-  }
-
   const rows = unwrap(
     await supabase
       .from('rentals')
       .select(RENTAL_SELECT)
-      .eq('customer_email', email)
+      .eq('customer_email', req.user.email)
       .order('created_at', { ascending: false })
       .limit(50)
   );
-  const key = phoneKey(phone);
-  res.json({ rentals: rows.filter((row) => phoneKey(row.customer_phone) === key).map(formatRental) });
+  res.json({ rentals: rows.map(formatRental) });
 });
 
 export const updateRentalStatus = asyncHandler(async (req, res) => {

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { optionalAdmin, rateLimit, requireAdmin } from '../middlewares/authMiddleware.js';
-import { login, me } from '../controllers/authController.js';
+import { optionalAdmin, rateLimit, requireAdmin, requireAuth } from '../middlewares/authMiddleware.js';
+import { me, publicConfig } from '../controllers/authController.js';
 import { createItem, deleteItem, listItems, updateItem } from '../controllers/itemsController.js';
 import { createRental, listRentals, updateRentalStatus } from '../controllers/rentalsController.js';
 import { getMessages, listConversations, postMessage } from '../controllers/chatController.js';
@@ -9,11 +9,6 @@ const router = Router();
 
 const skipAdmin = (req) => Boolean(req.admin);
 
-const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  message: 'Demasiados intentos de acceso. Espera unos minutos e inténtalo de nuevo.'
-});
 const createRentalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 15,
@@ -32,16 +27,16 @@ const chatWriteLimiter = rateLimit({
   message: 'Estás enviando mensajes muy rápido. Espera un momento e inténtalo de nuevo.'
 });
 
-router.post('/auth/login', loginLimiter, login);
-router.get('/auth/me', requireAdmin, me);
+router.get('/config', publicConfig);
+router.get('/auth/me', requireAuth, me);
 
 router.get('/items', optionalAdmin, listItems);
 router.post('/items', requireAdmin, createItem);
 router.put('/items/:id', requireAdmin, updateItem);
 router.delete('/items/:id', requireAdmin, deleteItem);
 
-router.post('/rentals', createRentalLimiter, createRental);
-router.get('/rentals', optionalAdmin, lookupLimiter, listRentals);
+router.post('/rentals', createRentalLimiter, requireAuth, createRental);
+router.get('/rentals', requireAuth, lookupLimiter, listRentals);
 router.patch('/rentals/:id', requireAdmin, updateRentalStatus);
 
 router.get('/chat/conversations', requireAdmin, listConversations);

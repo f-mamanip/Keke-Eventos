@@ -5,14 +5,18 @@ import dotenv from 'dotenv';
 const baseDir = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(baseDir, '.env') });
 
-const required = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'JWT_SECRET'];
+const required = ['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_ANON_KEY'];
 const missing = required.filter((name) => !process.env[name]?.trim());
 if (missing.length) {
   console.error(`Faltan variables en backend/.env: ${missing.join(', ')}`);
   process.exit(1);
 }
-if (process.env.JWT_SECRET.trim().length < 32) {
-  console.error('JWT_SECRET debe tener al menos 32 caracteres. Genera uno con: node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"');
+
+try {
+  const { readPublicConfig } = await import('./src/config/publicConfig.js');
+  readPublicConfig();
+} catch (err) {
+  console.error(err.message);
   process.exit(1);
 }
 

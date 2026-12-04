@@ -29,6 +29,7 @@
             <li class="nav-item">
               <a class="nav-link active" href="alquiler.html" aria-current="page">Mi alquiler <span class="badge cart-badge" data-cart-count hidden>0</span><span class="visually-hidden"> ítems agregados</span></a>
             </li>
+            <li class="nav-item"><a class="nav-link" href="cuenta.html" data-account-link>Ingresar</a></li>
           </ul>
           <button type="button" class="btn btn-gold" data-bs-toggle="offcanvas" data-bs-target="#chatPanel" aria-controls="chatPanel">Chat con el administrador</button>
         </div>
@@ -50,6 +51,10 @@
           <div id="rentalFormWrap">
             <form id="rentalForm" novalidate>
               <div id="rentalError" class="alert alert-keke" role="alert" hidden></div>
+              <div id="authGate" class="alert alert-keke d-flex flex-wrap align-items-center justify-content-between gap-2" hidden>
+                <span>Para enviar tu solicitud necesitas una cuenta con el correo confirmado.</span>
+                <a class="btn btn-navy btn-sm" href="cuenta.html?volver=alquiler.html">Ingresar o registrarme</a>
+              </div>
 
               <fieldset class="form-block mb-4">
                 <legend>Fecha y horario del evento</legend>
@@ -82,8 +87,8 @@
                   </div>
                   <div class="col-md-6">
                     <label class="form-label" for="cEmail">Correo electrónico</label>
-                    <input class="form-control" type="email" id="cEmail" required maxlength="120" autocomplete="email">
-                    <div class="invalid-feedback">Escribe un correo válido.</div>
+                    <input class="form-control" type="email" id="cEmail" required readonly maxlength="120" autocomplete="email" aria-describedby="cEmailHelp">
+                    <div class="form-text" id="cEmailHelp">Usamos el correo de tu cuenta.</div>
                   </div>
                   <div class="col-md-6">
                     <label class="form-label" for="cPhone">Teléfono o WhatsApp</label>
@@ -134,23 +139,10 @@
       </div>
 
       <section class="lookup" id="consulta" aria-labelledby="lookupTitle">
-        <h2 id="lookupTitle" class="section-title">Consulta el estado de tus alquileres</h2>
-        <p class="section-lead">Usa el mismo correo y teléfono con los que enviaste tu solicitud.</p>
-        <form id="lookupForm" class="row g-3 align-items-end" novalidate>
-          <div class="col-md-5">
-            <label class="form-label" for="lkEmail">Correo electrónico</label>
-            <input class="form-control" type="email" id="lkEmail" required maxlength="120" autocomplete="email">
-            <div class="invalid-feedback">Escribe el correo de tu solicitud.</div>
-          </div>
-          <div class="col-md-4">
-            <label class="form-label" for="lkPhone">Teléfono</label>
-            <input class="form-control" type="tel" id="lkPhone" required pattern="[0-9+()\s\-]{7,20}" maxlength="20" autocomplete="tel">
-            <div class="invalid-feedback">Escribe el teléfono de tu solicitud.</div>
-          </div>
-          <div class="col-md-3">
-            <button type="submit" class="btn btn-navy w-100">Consultar alquileres</button>
-          </div>
-        </form>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h2 id="lookupTitle" class="section-title mb-0">Mis alquileres</h2>
+          <button type="button" class="btn btn-outline-navy" id="myRentalsReload" hidden>Actualizar</button>
+        </div>
         <p id="lookupStatus" class="catalog-status" role="status" aria-live="polite"></p>
         <div id="lookupResults" class="lookup-results"></div>
       </section>
@@ -196,6 +188,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
   <script type="module" src="js/brand.js"></script>
   <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/nav-account.js"></script>
   <script type="module" src="js/rental.js"></script>
   <script type="module" src="js/chat.js"></script>
 </body>

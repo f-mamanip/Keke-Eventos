@@ -1,5 +1,5 @@
-import jwt from 'jsonwebtoken';
-import { HttpError } from './errorHandler.js';
+import { supabase } from '../config/supabase.js';
+import { HttpError, asyncHandler, unwrap } from './errorHandler.js';
 
 function extractToken(req) {
   const header = req.headers.authorization;
@@ -11,39 +11,53 @@ function extractToken(req) {
   return token;
 }
 
-function verifyAdmin(token) {
-  let payload;
-  try {
-    payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
-  } catch {
+async function loadUser(token) {
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data?.user) {
+    if (error && !(error.status >= 400 && error.status < 500)) {
+      console.error('[supabase auth]', error.message);
+      throw new HttpError(503, 'No pudimos verificar tu sesión. Inténtalo de nuevo en unos minutos.');
+    }
     throw new HttpError(401, 'Tu sesión expiró o no es válida. Inicia sesión de nuevo.');
   }
-  if (payload?.role !== 'admin' || !payload?.sub) {
-    throw new HttpError(403, 'No tienes permisos de administrador para esta acción.');
+  const user = data.user;
+  if (!user.email_confirmed_at) {
+    throw new HttpError(403, 'Confirma tu correo electrónico para continuar.');
   }
-  return { id: String(payload.sub), role: 'admin', name: String(payload.name || 'Administrador') };
+  const profile = unwrap(
+    await supabase.from('profiles').select('full_name, role').eq('id', user.id).maybeSingle()
+  );
+  return {
+    id: user.id,
+    email: String(user.email || '').toLowerCase(),
+    name: profile?.full_name || '',
+    role: profile?.role === 'admin' ? 'admin' : 'customer'
+  };
 }
 
-export function requireAdmin(req, res, next) {
-  try {
-    const token = extractToken(req);
-    if (!token) throw new HttpError(401, 'Necesitas iniciar sesión como administrador.');
-    req.admin = verifyAdmin(token);
-    next();
-  } catch (err) {
-    next(err);
-  }
+async function authenticate(req) {
+  const token = extractToken(req);
+  req.user = token ? await loadUser(token) : null;
+  req.admin = req.user?.role === 'admin' ? req.user : null;
 }
 
-export function optionalAdmin(req, res, next) {
-  try {
-    const token = extractToken(req);
-    req.admin = token ? verifyAdmin(token) : null;
-    next();
-  } catch (err) {
-    next(err);
-  }
-}
+export const requireAuth = asyncHandler(async (req, res, next) => {
+  await authenticate(req);
+  if (!req.user) throw new HttpError(401, 'Inicia sesión para continuar.');
+  next();
+});
+
+export const requireAdmin = asyncHandler(async (req, res, next) => {
+  await authenticate(req);
+  if (!req.user) throw new HttpError(401, 'Necesitas iniciar sesión como administrador.');
+  if (!req.admin) throw new HttpError(403, 'No tienes permisos de administrador para esta acción.');
+  next();
+});
+
+export const optionalAdmin = asyncHandler(async (req, res, next) => {
+  await authenticate(req);
+  next();
+});
 
 export function rateLimit({ windowMs, max, message, skip }) {
   const hits = new Map();

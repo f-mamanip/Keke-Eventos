@@ -1,7 +1,6 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
-import bcrypt from 'bcryptjs';
 import { createClient } from '@supabase/supabase-js';
 
 const baseDir = path.dirname(fileURLToPath(import.meta.url));
@@ -124,26 +123,9 @@ function requireEnv(name) {
 async function main() {
   const url = requireEnv('SUPABASE_URL');
   const serviceKey = requireEnv('SUPABASE_SERVICE_ROLE_KEY');
-  const email = requireEnv('ADMIN_EMAIL').toLowerCase();
-  const password = requireEnv('ADMIN_PASSWORD');
-  const name = process.env.ADMIN_NAME?.trim() || 'Administrador Keke';
-
-  if (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) {
-    throw new Error('ADMIN_EMAIL no tiene un formato válido.');
-  }
-  if (password.length < 10) {
-    throw new Error('ADMIN_PASSWORD debe tener al menos 10 caracteres.');
-  }
-
   const supabase = createClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
-
-  const passwordHash = await bcrypt.hash(password, 12);
-  const userResult = await supabase
-    .from('users')
-    .upsert({ name, email, password_hash: passwordHash, role: 'admin' }, { onConflict: 'email' });
-  if (userResult.error) throw new Error(`No se pudo guardar el administrador: ${userResult.error.message}`);
 
   const itemsResult = await supabase
     .from('rental_items')
@@ -151,7 +133,6 @@ async function main() {
     .select('id');
   if (itemsResult.error) throw new Error(`No se pudieron insertar los ítems: ${itemsResult.error.message}`);
 
-  console.log(`Administrador listo: ${email}`);
   console.log(`Ítems nuevos insertados: ${itemsResult.data?.length ?? 0} de ${ITEMS.length}`);
 }
 
