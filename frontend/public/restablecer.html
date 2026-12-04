@@ -29,9 +29,16 @@
             <li class="nav-item">
               <a class="nav-link" href="alquiler.html">Mi alquiler <span class="badge cart-badge" data-cart-count hidden>0</span><span class="visually-hidden"> ítems agregados</span></a>
             </li>
-            <li class="nav-item"><a class="nav-link" href="cuenta.html" data-account-link>Ingresar</a></li>
           </ul>
           <button type="button" class="btn btn-gold" data-bs-toggle="offcanvas" data-bs-target="#chatPanel" aria-controls="chatPanel">Chat con el administrador</button>
+          <div class="nav-session" data-session data-state="loading">
+            <a class="btn btn-ghost-light" href="cuenta.html" data-session-login>Ingresar</a>
+            <a class="nav-session-user" href="cuenta.html" data-session-account hidden>
+              <span class="nav-session-avatar" aria-hidden="true" data-session-initial></span>
+              <span class="nav-session-name" data-session-name></span>
+            </a>
+            <button type="button" class="btn btn-ghost-light" data-session-logout hidden>Cerrar sesión</button>
+          </div>
         </div>
       </div>
     </nav>
